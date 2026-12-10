@@ -4,7 +4,7 @@
 # The model file is not baked into the image (it is git-ignored). Either mount it as above, or set
 # MODEL_S3_BUCKET (+ AWS_REGION and the read-only AWS keys) and the service downloads it at startup.
 
-FROM python:3.12-slim AS builder
+FROM python:3.13-slim AS builder
 COPY --from=ghcr.io/astral-sh/uv:0.13.4 /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
@@ -13,7 +13,7 @@ COPY src ./src
 # runtime + api groups only: no dev, train or tf dependencies
 RUN uv sync --frozen --no-dev --no-default-groups --group api
 
-FROM python:3.12-slim
+FROM python:3.13-slim
 # LightGBM needs the OpenMP runtime
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libgomp1 \
