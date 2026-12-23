@@ -1,7 +1,7 @@
 # Car Price Prediction — Roadmap (Train → Ship → Retrain)
 
 Single source of truth for "what comes next". Work top to bottom. A phase is done only when
-its **Exit criteria** are all true. Tick boxes as you go.
+its **Exit criteria** are all true. Tick boxes as you go..
 
 ## 0. Locked decisions
 
